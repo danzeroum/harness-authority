@@ -516,7 +516,7 @@ def test_a_observacao_carrega_prazo_risco_e_motivo():
     """Quem audita a AUTORIDADE precisa ver o que foi dispensado, por quê e até quando — sem ler
     o fluxo do CLI."""
     a = next(x for x in _sem_code_owner() if x["codigo"] == "BRANCH-SEM-CODE-OWNER")
-    assert a["dispensada_ate"] == "2026-11-03"
+    assert a["dispensada_ate"] == "2027-03-02"
     assert a["risco"] == "RISK-CHANGE-002"
     assert "quatro olhos exigem duas pessoas" in a["dispensa_porque"]
 
@@ -524,11 +524,11 @@ def test_a_observacao_carrega_prazo_risco_e_motivo():
 def test_passado_o_prazo_a_observacao_VOLTA_a_bloquear():
     """A data é TRAVA, não comentário. Uma dispensa sem vencimento é uma dispensa permanente com
     outro nome."""
-    depois = datetime(2026, 11, 4, tzinfo=timezone.utc)
+    depois = datetime(2027, 3, 3, tzinfo=timezone.utc)
     reclassificados = vr.classificar(
         [{"codigo": "BRANCH-SEM-CODE-OWNER", "alvo": "x", "detalhe": "y"}], hoje=depois)
     assert reclassificados[0]["classe"] == "lacuna"
-    assert reclassificados[0]["dispensa_venceu_em"] == "2026-11-03"
+    assert reclassificados[0]["dispensa_venceu_em"] == "2027-03-02"
     assert vr.bloqueantes(reclassificados)
 
 
