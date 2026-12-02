@@ -120,16 +120,21 @@ EXIGIDAS_PADRAO = {
 #
 # E a data é TRAVA, não comentário: passado o prazo, a observação vira lacuna e volta a bloquear.
 # Uma dispensa sem vencimento é uma dispensa permanente com outro nome.
+#
+# Renovada em 02/12/2026 (CP-052 no alvo): a primeira data (03/11) venceu SEM decisão, a autoridade
+# passou a reprovar desde 04/11 e o atestado expirou em 07/11. Nada mudou na aritmética — continua
+# um colaborador só — então a dispensa é re-decidida, não apagada, com a MESMA data do
+# RISK-CHANGE-002 re-datado no alvo: uma data, um lugar para esquecer.
 OBSERVACOES_DATADAS = {
     "BRANCH-SEM-CODE-OWNER": {
-        "ate": "2026-11-03",
+        "ate": "2027-03-02",
         "risco": "RISK-CHANGE-002",
         "porque": "não há revisor humano independente: o único colaborador é também o autor de "
                   "todas as propostas. Exigir aprovação aqui trancaria a main para a única pessoa "
                   "que pode destrancá-la — quatro olhos exigem duas pessoas.",
     },
     "BRANCH-SEM-APROVACAO-EXIGIDA": {
-        "ate": "2026-11-03",
+        "ate": "2027-03-02",
         "risco": "RISK-CHANGE-002",
         "porque": "mesma aritmética: uma contagem mínima de aprovações só é satisfazível por "
                   "alguém que não seja o autor.",
